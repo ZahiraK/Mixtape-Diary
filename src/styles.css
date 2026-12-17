@@ -1,0 +1,355 @@
+/* ---------- Palette (edit these to re-color everything) ---------- */
+:root {
+  --paper: #fbf1e0;
+  --ink: #4a3535;
+  --ink-soft: #7a6262;
+  --card: #fffaf0;
+  --line: #e8d6b9;
+  --dot: #ecdcc0;
+  --pink: #f2a9b8;
+  --teal: #8fcfc0;
+  --mustard: #f0c96a;
+  --label: #fffaf0;
+  --label-ink: #4a3535;
+  --shadow: 0 3px 0 rgba(74, 53, 53, 0.14), 0 12px 20px rgba(74, 53, 53, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #2a2121;
+    --ink: #f4e7d3;
+    --ink-soft: #c2aea0;
+    --card: #372b2b;
+    --line: #54433f;
+    --dot: #342929;
+    --pink: #d98ba0;
+    --teal: #6fb3a5;
+    --mustard: #d2ab50;
+    --shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 12px 20px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: 'Caveat', 'Comic Sans MS', cursive;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout ---------- */
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 36px 18px 90px;
+  display: grid;
+  gap: 44px;
+}
+
+header { text-align: center; }
+
+header h1 {
+  margin: 0;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
+  line-height: 1.1;
+  text-shadow: 3px 3px 0 var(--pink);
+}
+
+header p {
+  margin: 10px 0 0;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+/* ---------- Composer: a notebook page ---------- */
+.composer {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 34px 22px 24px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* washi tape strip */
+.composer::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 120px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-2deg);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.4) 0 6px, transparent 6px 12px),
+    var(--pink);
+  opacity: 0.9;
+}
+
+.composer h2 { margin: 0; }
+
+.composer input,
+.composer textarea {
+  width: 100%;
+  padding: 6px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed var(--line);
+  border-radius: 0;
+  font-size: 1.4rem;
+}
+
+.composer input::placeholder,
+.composer textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+.composer input:focus,
+.composer textarea:focus { border-bottom-color: var(--pink); }
+
+/* ruled notebook lines */
+.composer textarea {
+  resize: vertical;
+  padding: 0 4px;
+  line-height: 32px;
+  font-size: 1.5rem;
+  border-bottom: none;
+  background-image: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px);
+  background-attachment: local;
+}
+
+.song-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.moods { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.mood-btn {
+  width: 46px;
+  height: 46px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.mood-btn:hover { border-color: var(--line); }
+
+.mood-btn.active {
+  background: var(--pink);
+  border-color: var(--ink);
+  transform: scale(1.1);
+}
+
+.save {
+  justify-self: start;
+  padding: 10px 28px;
+  background: var(--mustard);
+  color: #4a3535;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--ink);
+  font-family: 'Pacifico', cursive;
+  font-size: 1.1rem;
+}
+
+.save:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.save:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Shelf of tapes ---------- */
+.shelf { display: grid; gap: 32px; }
+.shelf h2 { margin-bottom: 0; }
+
+.empty {
+  margin: 0;
+  padding: 26px 18px;
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+}
+
+/* ---------- The cassette ---------- */
+.tape {
+  overflow: hidden;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.tape:nth-of-type(odd)  { transform: rotate(-0.6deg); }
+.tape:nth-of-type(even) { transform: rotate(0.6deg); }
+
+.shell {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.pink .shell    { background: var(--pink); }
+.teal .shell    { background: var(--teal); }
+.mustard .shell { background: var(--mustard); }
+
+/* corner screws */
+.shell::before,
+.shell::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(74, 53, 53, 0.35);
+}
+.shell::before { left: 8px; }
+.shell::after  { right: 8px; }
+
+/* paper label with ruled lines */
+.label {
+  padding: 8px 14px 10px;
+  background-color: var(--label);
+  background-image: repeating-linear-gradient(transparent 0 27px, rgba(242, 169, 184, 0.45) 27px 28px);
+  color: var(--label-ink);
+  border-radius: 8px;
+  line-height: 28px;
+}
+
+.song { font-size: 1.8rem; font-weight: 700; line-height: 34px; }
+.artist { font-size: 1.2rem; color: #7a6262; }
+
+/* tape window with two reels */
+.window {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(72%, 280px);
+  margin: 0 auto;
+  padding: 5px 18px;
+  background: rgba(60, 40, 40, 0.88);
+  color: #fffaf0;
+  border-radius: 999px;
+}
+
+.reel { width: 32px; height: 32px; }
+
+.tapebar {
+  flex: 1;
+  height: 6px;
+  margin: 0 8px;
+  background: #b98a5e;
+  border-radius: 3px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tape:hover .reel,
+  .tape:focus-within .reel {
+    animation: spin 2.6s linear infinite;
+  }
+}
+
+/* ---------- Diary text under the tape ---------- */
+.body { padding: 14px 18px 20px; }
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.mood { font-size: 1.5rem; line-height: 1; }
+.meta time { margin-right: auto; font-size: 1.2rem; color: var(--ink-soft); }
+
+.del {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.del:hover { border-color: var(--pink); color: var(--ink); }
+
+.confirm { display: flex; gap: 8px; }
+.confirm button {
+  padding: 2px 12px;
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 1.1rem;
+}
+.confirm button:first-child { background: var(--pink); color: #4a3535; }
+
+.body h3 { margin: 4px 0 2px; font-size: 1.8rem; line-height: 1.2; }
+
+.body p {
+  margin: 4px 0 0;
+  font-size: 1.45rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.player {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.song-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 1.3rem;
+  color: var(--ink);
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .song-fields { grid-template-columns: 1fr; }
+  .window { width: 86%; }
+}
